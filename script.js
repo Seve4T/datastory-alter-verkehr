@@ -2501,22 +2501,39 @@ if (
     && heroLead
 ) {
 
-    fetch('assets/images/Karte_Hellblau.svg')
+    Promise.all([
+        fetch('assets/images/Karte_Hellblau.svg')
+            .then(response => {
 
-        .then(response => {
+                if (!response.ok) {
+                    throw new Error(
+                        'Die Schweizkarte konnte nicht geladen werden.'
+                    );
+                }
 
-            if (!response.ok) {
+                return response.text();
+            }),
 
-                throw new Error(
-                    'Die Schweizkarte konnte nicht geladen werden.'
-                );
-            }
+        fetch('assets/images/Strassennetz.svg')
+            .then(response => {
 
-            return response.text();
+                if (!response.ok) {
+                    throw new Error(
+                        'Das Strassennetz konnte nicht geladen werden.'
+                    );
+                }
 
-        })
+                return response.text();
+            })
+            .catch(error => {
 
-        .then(svgCode => {
+                // Ohne Zusatzdatei funktioniert der bisherige Zoom weiter.
+                console.warn(error);
+                return null;
+            })
+    ])
+
+        .then(([svgCode, roadCode]) => {
 
             // SVG direkt in den Hero einsetzen
             heroMap.innerHTML =
@@ -2552,6 +2569,48 @@ if (
 
             const originalY =
                 viewBoxValues[1];
+
+
+            /*
+             * Karte und Strassen erhalten exakt denselben SVG-Ausschnitt.
+             * Die ursprüngliche Kartendatei bleibt unverändert.
+             */
+
+            const roadDocument = roadCode
+                ? new DOMParser().parseFromString(roadCode, 'image/svg+xml')
+                : null;
+
+            const roadSource =
+                roadDocument?.querySelector('.hero__roads');
+
+            let geography = null;
+            let roads = null;
+            let roadSvg = null;
+
+            if (roadSource && !roadDocument.querySelector('parsererror')) {
+
+                // Eine separate Ebene erhält die ursprüngliche Karte
+                // samt Kantenglättung und Startansicht unverändert.
+                geography = heroSvg;
+                roadSvg = document.importNode(roadSource.ownerSVGElement, true);
+                roadSvg.setAttribute('class', 'hero__roads-svg');
+                roadSvg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+                roads = roadSvg.querySelector('.hero__roads');
+                heroMap.appendChild(roadSvg);
+            }
+
+            const roadLayers = roads
+                ? [
+                    [roads.querySelector('.hero__roads-major'), 0.10, 0.27],
+                    [roads.querySelector('.hero__roads-secondary'), 0.21, 0.38],
+                    [roads.querySelector('.hero__roads-local'), 0.32, 0.47],
+                    [roads.querySelector('.hero__roads-detail'), 0.41, 0.55]
+                ]
+                : [];
+
+            const reducedHeroMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            );
 
 
             /*
@@ -2591,10 +2650,10 @@ if (
              */
 
             const endWidth =
-                15;
+                roads ? 4 : 15;
 
             const endHeight =
-                15;
+                roads ? endWidth * startViewBox.height / startViewBox.width : 15;
 
 
             const endViewBox = {
@@ -2643,6 +2702,14 @@ if (
                 };
 
 
+            const fadeBetween = (start, end, progress) => {
+
+                return easeInOut(
+                    Math.min(Math.max((progress - start) / (end - start), 0), 1)
+                );
+            };
+
+
             const updateHero = () => {
 
                 const rect =
@@ -2651,8 +2718,10 @@ if (
 
 
                 const scrollDistance =
-                    heroScroll.offsetHeight
-                    - window.innerHeight;
+                    Math.max(
+                        heroScroll.offsetHeight - window.innerHeight,
+                        1
+                    );
 
 
                 /*
@@ -2691,51 +2760,71 @@ if (
 
 
                 const zoomProgress =
-                    easeInOut(
-                        normalizedZoomProgress
-                    );
+                    roads
+                        ? Math.pow(normalizedZoomProgress, 2.3)
+                        : easeInOut(normalizedZoomProgress);
 
 
-                // Aktuelle ViewBox berechnen
+                /*
+                 * Gleichmässiger Zoom über mehrere Detailstufen.
+                 * Der Zielpunkt liegt zwischen den letzten Strassen:
+                 * Sie wandern aus dem Bild und geben die Navy-Fläche frei.
+                 */
 
-                const currentX =
-                    interpolate(
-                        startViewBox.x,
-                        endViewBox.x,
-                        zoomProgress
-                    );
+                const currentWidth = roads
+                    ? startViewBox.width * Math.pow(endWidth / startViewBox.width, zoomProgress)
+                    : interpolate(startViewBox.width, endViewBox.width, zoomProgress);
 
+                const currentHeight = roads
+                    ? currentWidth * startViewBox.height / startViewBox.width
+                    : interpolate(startViewBox.height, endViewBox.height, zoomProgress);
 
-                const currentY =
-                    interpolate(
-                        startViewBox.y,
-                        endViewBox.y,
-                        zoomProgress
-                    );
-
-
-                const currentWidth =
-                    interpolate(
-                        startViewBox.width,
-                        endViewBox.width,
-                        zoomProgress
-                    );
-
-
-                const currentHeight =
-                    interpolate(
-                        startViewBox.height,
-                        endViewBox.height,
-                        zoomProgress
-                    );
-
-
-                // SVG-Ausschnitt verändern
-
-                heroSvg.setAttribute(
-                    'viewBox',
-                    `${currentX} ${currentY} ${currentWidth} ${currentHeight}`
+                const panProgress = easeInOut(
+                    Math.min(normalizedZoomProgress * 1.6, 1)
                 );
+
+                const currentX = roads
+                    ? interpolate(startViewBox.x + startViewBox.width / 2, targetCenterX, panProgress) - currentWidth / 2
+                    : interpolate(startViewBox.x, endViewBox.x, zoomProgress);
+
+                const currentY = roads
+                    ? interpolate(startViewBox.y + startViewBox.height / 2, targetCenterY, panProgress) - currentHeight / 2
+                    : interpolate(startViewBox.y, endViewBox.y, zoomProgress);
+
+                const reduceMotion = reducedHeroMotion.matches;
+
+                const currentViewBox = reduceMotion
+                    ? `${startViewBox.x} ${startViewBox.y} ${startViewBox.width} ${startViewBox.height}`
+                    : `${currentX} ${currentY} ${currentWidth} ${currentHeight}`;
+
+                heroSvg.setAttribute('viewBox', currentViewBox);
+
+                if (roadSvg) {
+                    roadSvg.setAttribute('viewBox', currentViewBox);
+                    roadSvg.style.display =
+                        reduceMotion || rawProgress <= 0.10 || rawProgress >= 0.72
+                            ? 'none'
+                            : 'block';
+                }
+
+                if (geography) {
+                    geography.style.opacity = reduceMotion
+                        ? 1
+                        : 1 - fadeBetween(0.21, 0.40, rawProgress);
+                }
+
+                roadLayers.forEach(([layer, start, end]) => {
+
+                    if (layer) {
+                        layer.style.opacity = reduceMotion
+                            ? 0
+                            : fadeBetween(start, end, rawProgress);
+                    }
+                });
+
+                heroMap.style.opacity = reduceMotion
+                    ? 1 - fadeBetween(0.15, 0.55, rawProgress)
+                    : roads ? 1 - fadeBetween(0.64, 0.72, rawProgress) : 1;
 
 
                 /*
@@ -2755,7 +2844,7 @@ if (
                  */
 
                 const textMove =
-                    rawProgress * -30;
+                    reduceMotion ? 0 : rawProgress * -30;
 
 
                 heroContent.style.transform =
@@ -2804,7 +2893,7 @@ if (
                  */
 
                 const leadMove =
-                    (1 - leadProgress) * 30;
+                    reduceMotion ? 0 : (1 - leadProgress) * 30;
 
 
                 heroLead.style.transform =
@@ -2853,6 +2942,12 @@ if (
 
             window.addEventListener(
                 'resize',
+                requestHeroUpdate
+            );
+
+
+            reducedHeroMotion.addEventListener(
+                'change',
                 requestHeroUpdate
             );
 

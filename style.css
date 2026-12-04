@@ -3,68 +3,67 @@
 ======================================== */
 
 @font-face {
-    font-family: "Google Sans Flex";
-    src: url("./assets/fonts/GoogleSansFlex_36pt-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Google Sans Flex";
+  src: url("./assets/fonts/GoogleSansFlex_36pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Google Sans Flex";
-    src: url("./assets/fonts/GoogleSansFlex_36pt-ExtraBold.ttf") format("truetype");
-    font-weight: 800;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Google Sans Flex";
+  src: url("./assets/fonts/GoogleSansFlex_36pt-ExtraBold.ttf")
+    format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
 }
-
 
 /* ========================================
    1. Design Tokens
 ======================================== */
 
 :root {
-    /* Grundfarben */
-    --color-navy: #12223A;
-    --color-white: #FFFCFE;
-    --color-orange: #E38500;
-    --color-blue: #6594DB;
+  /* Grundfarben */
+  --color-navy: #12223a;
+  --color-white: #fffcfe;
+  --color-orange: #e38500;
+  --color-blue: #6594db;
 
-    /* Semantische Farben */
-    --color-background: var(--color-navy);
-    --color-text: var(--color-white);
-    --color-heading: var(--color-orange);
+  /* Semantische Farben */
+  --color-background: var(--color-navy);
+  --color-text: var(--color-white);
+  --color-heading: var(--color-orange);
 
-    /* Schrift */
-    --font-primary: "Google Sans Flex", Arial, sans-serif;
+  /* Schrift */
+  --font-primary: "Google Sans Flex", Arial, sans-serif;
 
-    /* Schriftgrössen */
-    --font-size-small: 0.875rem;
-    --font-size-body: 1.4rem;
-    --font-size-h3: 2rem;
-    --font-size-h1: 5rem;
-    --font-size-data: 5rem;
+  /* Schriftgrössen */
+  --font-size-small: 0.875rem;
+  --font-size-body: 1.4rem;
+  --font-size-h3: 2rem;
+  --font-size-h1: 5rem;
+  --font-size-data: 5rem;
 
-    /* Schriftstärken */
-    --font-weight-regular: 400;
-    --font-weight-bold: 800;
+  /* Schriftstärken */
+  --font-weight-regular: 400;
+  --font-weight-bold: 800;
 
-    /* Zeilenhöhen */
-    --line-height-heading: 1.15;
-    --line-height-body: 1.6;
+  /* Zeilenhöhen */
+  --line-height-heading: 1.15;
+  --line-height-body: 1.6;
 
-    /* Abstände */
-    --space-sm: 1rem;
-    --space-md: 2rem;
-    --space-lg: 4rem;
-    --space-xl: 6rem;
+  /* Abstände */
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
 
-    /* Layout */
-    --content-width: 1280px;
-    --text-width: 650px;
-    --column-gap: 6rem;
+  /* Layout */
+  --content-width: 1280px;
+  --text-width: 650px;
+  --column-gap: 6rem;
 }
-
 
 /* ========================================
    2. Reset
@@ -73,48 +72,46 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    /* Die Sticky-Scrollsteuerung übernimmt
+  /* Die Sticky-Scrollsteuerung übernimmt
        das Anhalten der Diagramme selbst. */
-    scroll-behavior: auto;
+  scroll-behavior: auto;
 }
 
 body {
-    margin: 0;
+  margin: 0;
 }
 
 img,
 svg,
 video,
 canvas {
-    display: block;
-    max-width: 100%;
+  display: block;
+  max-width: 100%;
 }
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
-
 
 /* ========================================
    3. Grundlayout
 ======================================== */
 
 body {
-    background-color: var(--color-background);
-    color: var(--color-text);
+  background-color: var(--color-background);
+  color: var(--color-text);
 
-    /* Schrift mit generischer Ersatzschrift */
-    font-family: var(--font-primary), sans-serif;
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-body);
+  /* Schrift mit generischer Ersatzschrift */
+  font-family: var(--font-primary), sans-serif;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
 }
-
 
 /* ========================================
    4. Typografie
@@ -124,92 +121,91 @@ h1,
 h2,
 h3,
 p {
-    max-width: var(--text-width);
+  max-width: var(--text-width);
 
-    margin-top: 0;
-    margin-bottom: var(--space-sm);
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
 
-    color: var(--color-text);
+  color: var(--color-text);
 
-    font-size: var(--font-size-body);
-    line-height: var(--line-height-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
 h1,
 h2,
 h3 {
-    color: var(--color-heading);
+  color: var(--color-heading);
 
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
 }
 
 h1 {
-    font-size: var(--font-size-h1);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+  font-size: var(--font-size-h1);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
 /* Zwischentitel im Artikel */
 
 h2 {
-    margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 1.7rem;
-    font-weight: var(--font-weight-bold);
-    line-height: 1.3;
+  font-size: 1.7rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
 }
 
 /* Einheitlicher Abstand zwischen H2 und folgendem Text */
 
 .age-question h2 {
-    margin-top: 0;
-    margin-bottom: var(--space-sm);
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
 
-    font-size: 3rem;
-    line-height: 1.1;
+  font-size: 3rem;
+  line-height: 1.1;
 }
 
 h3 {
-    margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
 
-    font-size: var(--font-size-h3);
+  font-size: var(--font-size-h3);
 }
 
 p {
-    max-width: var(--text-width);
-    margin-bottom: var(--space-md);
+  max-width: var(--text-width);
+  margin-bottom: var(--space-md);
 
-    color: var(--color-text);
+  color: var(--color-text);
 
-    font-size: var(--font-size-body);
-    line-height: var(--line-height-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
 strong {
-    color: var(--color-text);
-    font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Bildunterschriften unter allen Grafiken */
 
 figcaption {
-    max-width: 750px;
+  max-width: 750px;
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 1rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.5;
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
 }
-
 
 /* ========================================
    5. Layout
@@ -218,8 +214,8 @@ figcaption {
 /* Zentrale Inhaltsbreite und Seitenabstände */
 
 .container {
-    width: min(calc(100% - 6rem), var(--content-width));
-    margin-inline: auto;
+  width: min(calc(100% - 6rem), var(--content-width));
+  margin-inline: auto;
 }
 
 /* ========================================
@@ -230,7 +226,7 @@ figcaption {
    Artikelabschnitten individuell festgelegt. */
 
 section {
-    padding-block: 0;
+  padding-block: 0;
 }
 /* ========================================
    Abstände vor neuen Kapitelüberschriften
@@ -239,124 +235,182 @@ section {
 /* Wenn eine H2 direkt auf einen Absatz folgt */
 
 p + h2 {
-    margin-top: 3rem;
+  margin-top: 3rem;
 }
-
 
 /* Neue Kapitel nach einem Textabschnitt:
    zusätzliche 16 px zum normalen Absatzabstand */
 
 .accident-severity,
 .limitations {
-    padding-top: var(--space-sm);
+  padding-top: var(--space-sm);
 }
 /* ========================================
    7. Scroll-Hero
 ======================================== */
 
 .hero-scroll {
-    height: 380vh;
+  height: 380vh;
 }
 
 .hero {
-    position: sticky;
-    top: 0;
+  position: sticky;
+  top: 0;
 
-    width: 100%;
-    height: 100vh;
+  width: 100%;
+  height: 100vh;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    background-color: var(--color-navy);
+  background-color: var(--color-navy);
 }
-
 
 /* Schweizkarte */
 
 .hero__map {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .hero__map svg {
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    shape-rendering: geometricPrecision;
+  shape-rendering: geometricPrecision;
 }
 
+/* Strassennetz: dieselbe SVG-Kamera wie die Schweizkarte. */
+
+.hero__map .hero__roads-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__map .hero__roads {
+  pointer-events: none;
+}
+
+.hero__map .hero__roads > g {
+  opacity: 0;
+}
+
+.hero__map .hero__road-edge {
+  stroke: var(--color-navy);
+}
+
+.hero__map .hero__road-surface {
+  stroke: var(--color-blue);
+}
+
+.hero__map .hero__road-markings {
+  stroke: var(--color-orange);
+  stroke-width: 0.13;
+  stroke-dasharray: 1.1 1;
+}
+
+.hero__map .hero__roads-major .hero__road-edge {
+  stroke-width: 3;
+}
+
+.hero__map .hero__roads-major .hero__road-surface {
+  stroke-width: 1.8;
+}
+
+.hero__map .hero__roads-secondary .hero__road-edge {
+  stroke-width: 1.25;
+}
+
+.hero__map .hero__roads-secondary .hero__road-surface {
+  stroke-width: 0.65;
+}
+
+.hero__map .hero__roads-local .hero__road-edge {
+  stroke-width: 0.62;
+}
+
+.hero__map .hero__roads-local .hero__road-surface {
+  stroke-width: 0.3;
+}
+
+.hero__map .hero__roads-detail .hero__road-edge {
+  stroke-width: 0.32;
+}
+
+.hero__map .hero__roads-detail .hero__road-surface {
+  stroke-width: 0.15;
+}
 
 /* Titelbereich */
 
 .hero__content {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 
-    padding-top: 12rem;
+  padding-top: 12rem;
 
-    will-change: opacity, transform;
+  will-change: opacity, transform;
 }
 
 .hero__content h1 {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
 
-    font-size: 5.5rem;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+  font-size: 5.5rem;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
-
 
 /* Untertitel */
 
 .article-subtitle {
-    max-width: 550px;
-    margin-bottom: 0;
+  max-width: 550px;
+  margin-bottom: 0;
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 2.6rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+  font-size: 2.6rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 /* Lead im Scroll-Hero */
 
 .hero__lead-layer {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 
-    z-index: 2;
+  z-index: 2;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .hero__lead {
-    max-width: 1000px;
-    margin: 0;
+  max-width: 1000px;
+  margin: 0;
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 2rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.45;
+  font-size: 2rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.45;
 
-    opacity: 0;
+  opacity: 0;
 
-    transform: translateY(30px);
+  transform: translateY(30px);
 }
 /* ========================================
    7.5 Artikel-Einstieg
@@ -365,45 +419,43 @@ p + h2 {
 /* Text links, Altersfrage rechts */
 
 .article-start {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    gap: var(--column-gap);
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: var(--column-gap);
+  align-items: start;
 
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-md);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-md);
 }
-
 
 /* Linke Textspalte */
 
 .article-start__text {
-    min-width: 0;
+  min-width: 0;
 }
 
 .article-start__text p {
-    max-width: 680px;
+  max-width: 680px;
 }
 
 /* Letzter Textabsatz geht direkt in die Datengrundlage über */
 
 .article-start__text p:last-of-type {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* Rechte Spalte mit Altersfrage */
 
 .article-start .age-question {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    padding-top: 0;
+  padding-top: 0;
 }
 
 .article-start .age-slider {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 }
 
 /* ========================================
@@ -414,69 +466,63 @@ p + h2 {
    Text links, Visualisierung rechts */
 
 .absolute-accidents__intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: var(--column-gap);
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--column-gap);
+  align-items: start;
 
-    padding-top: var(--space-lg);
+  padding-top: var(--space-lg);
 }
-
 
 /* Linke Textspalte */
 
 .absolute-accidents__text {
-    min-width: 0;
+  min-width: 0;
 }
 
 .absolute-accidents__text h2 {
-    max-width: 680px;
+  max-width: 680px;
 }
 
 .absolute-accidents__text p {
-    max-width: 680px;
+  max-width: 680px;
 }
-
 
 /* Diagramm in der rechten Spalte */
 
 .absolute-accidents__intro .graphic {
-    margin: 0;
-    padding-top: 0;
+  margin: 0;
+  padding-top: 0;
 }
 
 .absolute-accidents__intro .chart-container {
-    width: 100%;
-    height: 480px;
+  width: 100%;
+  height: 480px;
 
-    margin: 0 0 var(--space-sm);
+  margin: 0 0 var(--space-sm);
 }
 
 /* Text, der nach dem Diagramm weiterläuft */
 
 .absolute-accidents__continuation {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin-top: var(--space-lg);
+  margin-top: var(--space-lg);
 }
 
 /* Unfallschwere */
 
 .severity-scrolly {
-    margin: 0 0 var(--space-lg);
+  margin: 0 0 var(--space-lg);
 }
 
 /* Diagrammhöhe und Abstand zum Einleitungstext */
 
 .severity-scrolly .chart-container {
-    height: clamp(
-            260px,
-            calc(100vh - 160px),
-            520px
-    );
+  height: clamp(260px, calc(100vh - 160px), 520px);
 
-    margin-top: 0;
+  margin-top: 0;
 }
 
 /* ========================================
@@ -485,117 +531,109 @@ p + h2 {
 
 .absolute-accidents__continuation h2,
 .absolute-accidents__continuation p {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 }
-
 
 /* Alle grossen Diagramme verwenden
    exakt dieselbe Containerbreite */
 
 .graphic--wide {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin: var(--space-lg) 0 var(--space-xl);
+  margin: var(--space-lg) 0 var(--space-xl);
 }
 
 .graphic--wide .chart-container {
-    width: 100%;
-    max-width: none;
-    height: 560px;
+  width: 100%;
+  max-width: none;
+  height: 560px;
 
-    margin: var(--space-md) 0 var(--space-sm);
+  margin: var(--space-md) 0 var(--space-sm);
 }
-
 
 /* ========================================
    Abstand nach der Führerausweisgrafik
 ======================================== */
 
 .relative-accidents {
-    padding-top: var(--space-lg);
+  padding-top: var(--space-lg);
 }
-
 
 /* Text der relativen Unfallbeteiligung
    über die gesamte Inhaltsbreite */
 
 .relative-accidents > p {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 }
-
 
 /* Scrollbereich für den Aufbau
    des Liniendiagramms */
 
 .accident-rate-scrolly {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    max-width: none;
-    height: auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
 
-    /* Gleicher Abstand wie zwischen normalen Absätzen */
-    margin-top: 0;
+  /* Gleicher Abstand wie zwischen normalen Absätzen */
+  margin-top: 0;
 
-    /* Abstand nach der Grafik beibehalten */
-    margin-bottom: var(--space-lg);
+  /* Abstand nach der Grafik beibehalten */
+  margin-bottom: var(--space-lg);
 }
-
 
 /* Text, Grafik und Bildunterschrift
    passen gemeinsam ins Sichtfeld */
 
 .graphic.graphic--accident-rate {
-    position: static;
+  position: static;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    width: 100%;
-    height: min(calc(100vh - 220px), 760px);
-    min-height: 400px;
+  width: 100%;
+  height: min(calc(100vh - 220px), 760px);
+  min-height: 400px;
 
-    margin: 0;
+  margin: 0;
 }
-
 
 /* Diagrammhöhe passt sich dem verfügbaren Platz an */
 
 .graphic.graphic--accident-rate .chart-container {
-    flex: 1 1 auto;
+  flex: 1 1 auto;
 
-    min-height: 0;
-    height: auto;
+  min-height: 0;
+  height: auto;
 
-    margin: var(--space-sm) 0;
+  margin: var(--space-sm) 0;
 }
-
 
 /* Text und Beschriftung nicht zusammendrücken */
 
 .graphic.graphic--accident-rate .accident-rate__sticky-text,
 .graphic.graphic--accident-rate figcaption {
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 /* Text oberhalb des Liniendiagramms */
 
 .accident-rate__sticky-text {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin-top: 0;
-    margin-bottom: var(--space-sm);
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
 }
 
 .text--wide {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 }
-
 
 /* ========================================
    Sticky-Scroll für animierte Diagramme
@@ -608,62 +646,51 @@ p + h2 {
 /* Einheitlicher Abstand vor animierten Grafiken */
 
 .chart-scrolly {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    height: auto;
+  width: 100%;
+  height: auto;
 
-    margin-top: var(--space-lg);
+  margin-top: var(--space-lg);
 }
-
 
 /* Grafik und Bildunterschrift bleiben
    gemeinsam im normalen Seitenlayout */
 
 .chart-scrolly > .graphic {
-    display: flow-root;
+  display: flow-root;
 
-    position: static;
+  position: static;
 
-    margin: 0;
+  margin: 0;
 }
-
 
 /* Abstand zwischen Diagramm
    und Bildunterschrift */
 
 .chart-scrolly .chart-container {
-    margin: var(--space-md) 0 var(--space-sm);
+  margin: var(--space-md) 0 var(--space-sm);
 }
-
 
 /* Führerausweisgrafik */
 
 .licence-development-scrolly .chart-container {
-    height: clamp(
-            260px,
-            calc(100vh - 160px),
-            560px
-    );
+  height: clamp(260px, calc(100vh - 160px), 560px);
 }
 
 /* Unfallschwere */
 
 .severity-scrolly {
-    margin-top: 0;
-    margin-bottom: var(--space-lg);
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
 }
 
 /* Diagrammhöhe und Abstand zum Einleitungstext */
 
 .severity-scrolly .chart-container {
-    height: clamp(
-            260px,
-            calc(100vh - 160px),
-            520px
-    );
+  height: clamp(260px, calc(100vh - 160px), 520px);
 
-    margin-top: 0;
+  margin-top: 0;
 }
 
 /* ========================================
@@ -673,11 +700,11 @@ p + h2 {
 /* Gleicher Abstand wie beim Liniendiagramm */
 
 .licence-development-scrolly {
-    margin-top: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 .licence-development-scrolly .chart-container {
-    margin-top: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 /* ========================================
@@ -687,48 +714,45 @@ p + h2 {
 /* Ausklappbare methodische Hinweise */
 
 .data-notes {
-    max-width: 850px;
+  max-width: 850px;
 
-    margin-top: 0.6rem;
-    margin-bottom: var(--space-md);
+  margin-top: 0.6rem;
+  margin-bottom: var(--space-md);
 }
 
 .data-notes summary {
-    cursor: pointer;
+  cursor: pointer;
 
-    color: var(--color-orange);
+  color: var(--color-orange);
 
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-bold);
-    line-height: 1.4;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
 }
-
 
 /* Liste der Hinweise */
 
 .data-notes ul {
-    margin-top: var(--space-sm);
-    margin-bottom: 0;
-    padding-left: 1.5rem;
+  margin-top: var(--space-sm);
+  margin-bottom: 0;
+  padding-left: 1.5rem;
 }
 
 .data-notes li {
-    margin-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
 }
-
 
 /* Bezeichnung und Erklärung untereinander */
 
 .data-notes__label {
-    display: block;
+  display: block;
 
-    margin-bottom: 0.15rem;
+  margin-bottom: 0.15rem;
 }
 
 .data-notes li:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* ========================================
    Impressum im Footer
@@ -737,109 +761,98 @@ p + h2 {
 /* Abstand zwischen Artikel und Impressum */
 
 .site-footer {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-lg);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-lg);
 }
-
 
 /* Bestehendes Dropdown-Design beibehalten */
 
 .site-footer .data-notes {
-    width: 100%;
-    max-width: 850px;
+  width: 100%;
+  max-width: 850px;
 
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* Hauptliste ohne Aufzählungspunkte */
 
 .site-footer .data-notes > ul {
-    list-style: none;
+  list-style: none;
 
-    margin-top: var(--space-md);
-    padding-left: 0;
+  margin-top: var(--space-md);
+  padding-left: 0;
 }
-
 
 /* Einzelne Impressumsbereiche klar trennen */
 
 .site-footer .data-notes > ul > li {
-    margin-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
 }
-
 
 /* Letzter Bereich ohne zusätzlichen Abstand */
 
 .site-footer .data-notes > ul > li:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* Überschriften der Impressumsbereiche */
 
 .site-footer .data-notes__label {
-    display: block;
+  display: block;
 
-    margin-bottom: 0.4rem;
+  margin-bottom: 0.4rem;
 
-    font-weight: var(--font-weight-bold);
-    line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
 }
-
 
 /* Einheitliche Textabstände im Impressum */
 
 .site-footer .data-notes p {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin-top: 0;
-    margin-bottom: 0.75rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
 
-    font-size: inherit;
-    line-height: 1.5;
+  font-size: inherit;
+  line-height: 1.5;
 }
-
 
 /* Letzter Absatz eines Bereichs */
 
 .site-footer .data-notes p:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* Datenquellen als eingerückte Liste */
 
 .site-footer .data-notes ul ul {
-    margin-top: 0.5rem;
-    margin-bottom: 0.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
 
-    padding-left: 1.5rem;
+  padding-left: 1.5rem;
 
-    list-style: disc;
+  list-style: disc;
 }
-
 
 /* Abstand zwischen einzelnen Datenquellen */
 
 .site-footer .data-notes ul ul li {
-    margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
 }
-
 
 /* Letzte Datenquelle ohne Zusatzabstand */
 
 .site-footer .data-notes ul ul li:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
-
 
 /* Kontaktlink sichtbar halten */
 
 .site-footer .data-notes a {
-    color: var(--color-white);
-    text-decoration: underline;
+  color: var(--color-white);
+  text-decoration: underline;
 }
 
 /* ========================================
@@ -847,17 +860,17 @@ p + h2 {
 ======================================== */
 
 .graphic {
-    margin: var(--space-lg) 0;
+  margin: var(--space-lg) 0;
 }
 
 .chart-container {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    max-width: 1000px;
-    height: 520px;
+  width: 100%;
+  max-width: 1000px;
+  height: 520px;
 
-    margin-block: var(--space-lg);
+  margin-block: var(--space-lg);
 }
 
 /* ========================================
@@ -865,19 +878,19 @@ p + h2 {
 ======================================== */
 
 .chart-error {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 
-    margin: 0;
-    padding: var(--space-md);
+  margin: 0;
+  padding: var(--space-md);
 
-    border: 1px solid var(--color-blue);
-    border-radius: 6px;
+  border: 1px solid var(--color-blue);
+  border-radius: 6px;
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: var(--font-size-small);
-    line-height: 1.5;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
 }
 
 /* ========================================
@@ -885,161 +898,153 @@ p + h2 {
 ======================================== */
 
 .age-question {
-    max-width: 1100px;
+  max-width: 1100px;
 }
-
 
 /* Frage über dem Slider */
 
 .age-question__label {
-    display: block;
+  display: block;
 
-    max-width: 700px;
-    margin-bottom: var(--space-md);
+  max-width: 700px;
+  margin-bottom: var(--space-md);
 
-    font-size: 1.5rem;
+  font-size: 1.5rem;
 }
-
 
 /* Gesamter Slider-Bereich */
 
 .age-slider {
-    width: 100%;
-    max-width: 900px;
+  width: 100%;
+  max-width: 900px;
 }
-
 
 /* Grosse Anzeige des gewählten Alters */
 
 .age-slider__value {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
 
-    margin-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .age-slider__value output {
-    color: var(--color-orange);
+  color: var(--color-orange);
 
-    font-size: var(--font-size-data);
-    font-weight: var(--font-weight-bold);
-    line-height: 1;
+  font-size: var(--font-size-data);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
 }
 
 /* Einheit bewusst zurückhaltender als die Zahl */
 
 .age-slider__value span {
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 1.2rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1;
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
 }
-
 
 /* Range-Slider */
 
 .age-slider__input {
-    width: 100%;
+  width: 100%;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    accent-color: var(--color-orange);
+  accent-color: var(--color-orange);
 }
-
 
 /* Minimum und Maximum des Sliders */
 
 .age-slider__labels {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 
-    width: 100%;
+  width: 100%;
 
-    margin-top: 0.6rem;
+  margin-top: 0.6rem;
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: 1.05rem;
-    font-weight: var(--font-weight-bold);
-    line-height: 1;
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
 }
-
 
 /* Button zum Festlegen der Antwort */
 
 .age-slider__button {
-    margin-top: var(--space-md);
-    padding: 0.8rem 1.4rem;
+  margin-top: var(--space-md);
+  padding: 0.8rem 1.4rem;
 
-    border: 0;
-    border-radius: 999px;
+  border: 0;
+  border-radius: 999px;
 
-    background-color: var(--color-orange);
-    color: var(--color-navy);
+  background-color: var(--color-orange);
+  color: var(--color-navy);
 
-    cursor: pointer;
+  cursor: pointer;
 
-    font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
 }
 
 .age-slider__button:hover {
-    opacity: 0.9;
+  opacity: 0.9;
 }
-
 
 /* Rückmeldung nach dem Speichern */
 
 .age-slider__message {
-    margin-top: var(--space-sm);
+  margin-top: var(--space-sm);
 
-    color: var(--color-white);
+  color: var(--color-white);
 }
-
 
 /* ========================================
    14. Abschlussfrage
 ======================================== */
 
 .final-age-slider {
-    width: 100%;
-    max-width: 1100px;
+  width: 100%;
+  max-width: 1100px;
 
-    margin-block: var(--space-lg);
+  margin-block: var(--space-lg);
 }
 
 .final-age-slider__track {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    max-width: 900px;
+  width: 100%;
+  max-width: 900px;
 
-    margin-top: var(--space-md);
+  margin-top: var(--space-md);
 }
 
 .final-age-slider__track .age-slider__input {
-    width: 100%;
+  width: 100%;
 }
 
 /* Abschlussfrage im zweispaltigen Fazit */
 
 .conclusion-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    gap: var(--column-gap);
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: var(--column-gap);
+  align-items: start;
 
-    padding-top: var(--space-xl);
+  padding-top: var(--space-xl);
 }
 
 .conclusion-layout .final-age-slider {
-    margin-top: var(--space-md);
+  margin-top: var(--space-md);
 }
 
 .conclusion-layout .final-age-result {
-    width: 100%;
-    max-width: none;
+  width: 100%;
+  max-width: none;
 }
 
 /* ========================================
@@ -1047,518 +1052,504 @@ p + h2 {
 ======================================== */
 
 .final-age-result {
-    width: 100%;
-    max-width: 1000px;
+  width: 100%;
+  max-width: 1000px;
 
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-md);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .final-age-result__title {
-    margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
 
-    color: var(--color-orange);
+  color: var(--color-orange);
 
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .final-age-chart {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    height: 420px;
+  width: 100%;
+  height: 420px;
 }
 
 /* Infotext unter dem Abschlussdiagramm */
 
 .final-age-chart__note {
-    max-width: 750px;
+  max-width: 750px;
 
-    margin-top: var(--space-sm);
+  margin-top: var(--space-sm);
 
-    color: var(--color-white);
+  color: var(--color-white);
 
-    font-size: var(--font-size-small);
-    line-height: 1.5;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
 }
-
-
 
 /* ========================================
    16. Mobile
 ======================================== */
 
 @media (max-width: 768px) {
-
-    /* ========================================
+  /* ========================================
        Grundlayout
     ======================================== */
 
-    /* Seitenabstand für Mobile verkleinern */
+  /* Seitenabstand für Mobile verkleinern */
 
-    .container {
-        width: calc(100% - 2rem);
-        margin-inline: auto;
-    }
+  .container {
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
 
-    /* Zweispaltige Layouts werden einspaltig */
+  /* Zweispaltige Layouts werden einspaltig */
 
-    .article-start,
-    .absolute-accidents__intro,
-    .conclusion-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-md);
-    }
+  .article-start,
+  .absolute-accidents__intro,
+  .conclusion-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
 
-    /* Verhindert horizontales Überlaufen */
+  /* Verhindert horizontales Überlaufen */
 
-    .article-start__text,
-    .absolute-accidents__text,
-    .age-question,
-    .graphic {
-        min-width: 0;
-    }
+  .article-start__text,
+  .absolute-accidents__text,
+  .age-question,
+  .graphic {
+    min-width: 0;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Typografie
     ======================================== */
 
-    h1 {
-        font-size: clamp(2.5rem, 9vw, 4rem);
-        line-height: 1;
-    }
+  h1 {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    line-height: 1;
+  }
 
-    h2 {
-        font-size: 1.55rem;
-        line-height: 1.3;
-    }
+  h2 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
 
-    h3 {
-        font-size: 1.4rem;
-    }
+  h3 {
+    font-size: 1.4rem;
+  }
 
-    p {
-        font-size: 1.1rem;
-        line-height: 1.6;
-    }
+  p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
 
-    /* Texte nutzen die verfügbare Breite */
+  /* Texte nutzen die verfügbare Breite */
 
-    h1,
-    h2,
-    h3,
-    p {
-        max-width: 100%;
-    }
+  h1,
+  h2,
+  h3,
+  p {
+    max-width: 100%;
+  }
 
-    figcaption {
-        max-width: 100%;
-        font-size: 0.85rem;
-        line-height: 1.45;
-    }
+  figcaption {
+    max-width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Scroll-Hero
     ======================================== */
 
-    /* Scrollhöhe und Sticky-Animation
+  /* Scrollhöhe und Sticky-Animation
        bleiben unverändert */
 
-    .hero__content {
-        padding-top: clamp(5rem, 15vh, 9rem);
-    }
+  .hero__content {
+    padding-top: clamp(5rem, 15vh, 9rem);
+  }
 
-    .hero__content h1 {
-        width: 100%;
-        font-size: clamp(2.7rem, 10vw, 4.5rem);
-        margin-bottom: var(--space-md);
-    }
+  .hero__content h1 {
+    width: 100%;
+    font-size: clamp(2.7rem, 10vw, 4.5rem);
+    margin-bottom: var(--space-md);
+  }
 
-    .article-subtitle {
-        max-width: 100%;
-        font-size: clamp(1.35rem, 5vw, 2rem);
-        line-height: 1.25;
-    }
+  .article-subtitle {
+    max-width: 100%;
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    line-height: 1.25;
+  }
 
-    .hero__lead {
-        max-width: 100%;
-        font-size: clamp(1rem, 4vw, 1.4rem);
-        line-height: 1.5;
-    }
+  .hero__lead {
+    max-width: 100%;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    line-height: 1.5;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Artikel-Einstieg
     ======================================== */
 
-    .article-start {
-        padding-top: var(--space-lg);
-        padding-bottom: var(--space-md);
-    }
+  .article-start {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-md);
+  }
 
-    /* Erst Text, danach Altersfrage */
+  /* Erst Text, danach Altersfrage */
 
-    .article-start__text {
-        width: 100%;
-    }
+  .article-start__text {
+    width: 100%;
+  }
 
-    /* ========================================
+  /* ========================================
        Absolute Unfallzahlen
     ======================================== */
 
-    /* Text und Diagramm stehen untereinander */
+  /* Text und Diagramm stehen untereinander */
 
-    .absolute-accidents__intro {
-        padding-top: var(--space-md);
-    }
+  .absolute-accidents__intro {
+    padding-top: var(--space-md);
+  }
 
-    .absolute-accidents__text,
-    .absolute-accidents__intro .graphic {
-        width: 100%;
-        max-width: none;
-    }
+  .absolute-accidents__text,
+  .absolute-accidents__intro .graphic {
+    width: 100%;
+    max-width: none;
+  }
 
-    .absolute-accidents__intro .graphic {
-        padding-top: 0;
-        margin: 0;
-    }
+  .absolute-accidents__intro .graphic {
+    padding-top: 0;
+    margin: 0;
+  }
 
-    .absolute-accidents__intro .chart-container {
-        width: 100%;
-        max-width: none;
-        height: clamp(240px, 55vh, 400px);
-        margin: 0 0 var(--space-sm);
-    }
+  .absolute-accidents__intro .chart-container {
+    width: 100%;
+    max-width: none;
+    height: clamp(240px, 55vh, 400px);
+    margin: 0 0 var(--space-sm);
+  }
 
-    /* Fortsetzungstext einspaltig */
+  /* Fortsetzungstext einspaltig */
 
-    .absolute-accidents__continuation {
-        width: 100%;
-        max-width: none;
-        margin-top: var(--space-md);
-    }
+  .absolute-accidents__continuation {
+    width: 100%;
+    max-width: none;
+    margin-top: var(--space-md);
+  }
 
-    .absolute-accidents__continuation h2,
-    .absolute-accidents__continuation p {
-        width: 100%;
-        max-width: none;
-    }
+  .absolute-accidents__continuation h2,
+  .absolute-accidents__continuation p {
+    width: 100%;
+    max-width: none;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Diagramme allgemein
     ======================================== */
 
-    /* Alle Grafiken innerhalb der Textspalte */
+  /* Alle Grafiken innerhalb der Textspalte */
 
-    .graphic,
-    .graphic--wide,
-    .chart-container,
-    .graphic--wide .chart-container {
-        width: 100%;
-        max-width: none;
-    }
+  .graphic,
+  .graphic--wide,
+  .chart-container,
+  .graphic--wide .chart-container {
+    width: 100%;
+    max-width: none;
+  }
 
-    /* Standardhöhe für nicht speziell
+  /* Standardhöhe für nicht speziell
        angepasste Diagramme */
 
-    .chart-container {
-        height: clamp(220px, 50vh, 400px);
-    }
+  .chart-container {
+    height: clamp(220px, 50vh, 400px);
+  }
 
-    .graphic--wide {
-        margin-top: var(--space-md);
-        margin-bottom: var(--space-lg);
-    }
+  .graphic--wide {
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
 
-    .graphic--wide .chart-container {
-        height: clamp(220px, 50vh, 400px);
-        margin: var(--space-sm) 0;
-    }
+  .graphic--wide .chart-container {
+    height: clamp(220px, 50vh, 400px);
+    margin: var(--space-sm) 0;
+  }
 
-    /* ========================================
+  /* ========================================
        Scrollgesteuerte Diagramme
     ======================================== */
 
-    /* Scrollsteuerung bleibt in script.js
+  /* Scrollsteuerung bleibt in script.js
        vollständig unverändert */
 
-    .chart-scrolly {
-        width: 100%;
-        margin-top: var(--space-md);
-    }
+  .chart-scrolly {
+    width: 100%;
+    margin-top: var(--space-md);
+  }
 
-    .chart-scrolly > .graphic {
-        width: 100%;
-        max-width: none;
-        margin: 0;
-    }
+  .chart-scrolly > .graphic {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
 
-    .chart-scrolly .chart-container {
-        margin: var(--space-sm) 0;
-    }
+  .chart-scrolly .chart-container {
+    margin: var(--space-sm) 0;
+  }
 
-    /* Führerausweisentwicklung */
+  /* Führerausweisentwicklung */
 
-    .licence-development-scrolly .chart-container {
-        height: clamp(200px, 43vh, 360px);
-    }
+  .licence-development-scrolly .chart-container {
+    height: clamp(200px, 43vh, 360px);
+  }
 
-    /* Unfallschwere */
+  /* Unfallschwere */
 
-    .severity-scrolly .chart-container {
-        height: clamp(200px, 43vh, 360px);
-    }
+  .severity-scrolly .chart-container {
+    height: clamp(200px, 43vh, 360px);
+  }
 
-
-    /* ========================================
+  /* ========================================
        Relative Unfallbeteiligung
     ======================================== */
 
-    .relative-accidents {
-        padding-top: var(--space-md);
-    }
+  .relative-accidents {
+    padding-top: var(--space-md);
+  }
 
-    .relative-accidents > p {
-        width: 100%;
-        max-width: none;
-    }
+  .relative-accidents > p {
+    width: 100%;
+    max-width: none;
+  }
 
-    .accident-rate-scrolly {
-        width: 100%;
-        margin-top: 0;
-        margin-bottom: var(--space-md);
-    }
+  .accident-rate-scrolly {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+  }
 
-    /* Text, Diagramm und Bildunterschrift
+  /* Text, Diagramm und Bildunterschrift
        bleiben in derselben Reihenfolge */
 
-    .graphic.graphic--accident-rate {
-        width: 100%;
-        max-width: none;
+  .graphic.graphic--accident-rate {
+    width: 100%;
+    max-width: none;
 
-        height: auto;
-        min-height: 0;
+    height: auto;
+    min-height: 0;
 
-        display: flex;
-        flex-direction: column;
-    }
+    display: flex;
+    flex-direction: column;
+  }
 
-    .accident-rate__sticky-text {
-        width: 100%;
-        max-width: none;
+  .accident-rate__sticky-text {
+    width: 100%;
+    max-width: none;
 
-        margin-bottom: var(--space-sm);
-        font-size: 1rem;
-        line-height: 1.45;
-    }
+    margin-bottom: var(--space-sm);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
 
-    .graphic.graphic--accident-rate .chart-container {
-        flex: 0 0 auto;
+  .graphic.graphic--accident-rate .chart-container {
+    flex: 0 0 auto;
 
-        width: 100%;
-        height: clamp(180px, 35vh, 300px);
+    width: 100%;
+    height: clamp(180px, 35vh, 300px);
 
-        margin: var(--space-sm) 0;
-    }
+    margin: var(--space-sm) 0;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Unfallschwere und Textabschnitte
     ======================================== */
 
-    .severity-scrolly {
-        margin-bottom: var(--space-md);
-    }
+  .severity-scrolly {
+    margin-bottom: var(--space-md);
+  }
 
-    .accident-severity,
-    .limitations {
-        padding-top: var(--space-sm);
-    }
+  .accident-severity,
+  .limitations {
+    padding-top: var(--space-sm);
+  }
 
-    .text--wide {
-        width: 100%;
-        max-width: none;
-    }
+  .text--wide {
+    width: 100%;
+    max-width: none;
+  }
 
-
-
-    /* ========================================
+  /* ========================================
        Altersregler
     ======================================== */
 
-    /* Beide Altersfragen kompakter gestalten */
+  /* Beide Altersfragen kompakter gestalten */
 
-    .age-question {
-        width: 100%;
-        max-width: none;
-    }
+  .age-question {
+    width: 100%;
+    max-width: none;
+  }
 
-    .age-question h2 {
-        font-size: 1.65rem;
-        margin-bottom: 0.75rem;
-    }
+  .age-question h2 {
+    font-size: 1.65rem;
+    margin-bottom: 0.75rem;
+  }
 
-    .age-question__label {
-        max-width: 100%;
-        font-size: 1.05rem;
-        line-height: 1.45;
-        margin-bottom: 1rem;
-    }
+  .age-question__label {
+    max-width: 100%;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+  }
 
-    /* Beide Slider-Bereiche */
+  /* Beide Slider-Bereiche */
 
-    .age-slider,
-    .final-age-slider,
-    .final-age-slider__track {
-        width: 100%;
-        max-width: none;
-    }
+  .age-slider,
+  .final-age-slider,
+  .final-age-slider__track {
+    width: 100%;
+    max-width: none;
+  }
 
-    /* Alterszahl oberhalb des Reglers */
+  /* Alterszahl oberhalb des Reglers */
 
-    .age-slider__value {
-        gap: 0.4rem;
-        margin-bottom: 0.75rem;
-    }
+  .age-slider__value {
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
 
-    .age-slider__value output {
-        font-size: clamp(2.5rem, 10vw, 3.5rem);
-    }
+  .age-slider__value output {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
 
-    .age-slider__value span {
-        font-size: 1rem;
-    }
+  .age-slider__value span {
+    font-size: 1rem;
+  }
 
-    /* Schieberegler etwas schlanker */
+  /* Schieberegler etwas schlanker */
 
-    .age-slider__input {
-        width: 100%;
-        height: 5px;
-        margin: 0;
-    }
+  .age-slider__input {
+    width: 100%;
+    height: 5px;
+    margin: 0;
+  }
 
-    /* Minimum- und Maximum-Anzeige */
+  /* Minimum- und Maximum-Anzeige */
 
-    .age-slider__labels {
-        margin-top: 0.65rem;
-        font-size: 0.8rem;
-    }
+  .age-slider__labels {
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+  }
 
-    /* Beide Buttons kompakter */
+  /* Beide Buttons kompakter */
 
-    .age-slider__button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+  .age-slider__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-        width: auto;
-        max-width: 100%;
+    width: auto;
+    max-width: 100%;
 
-        margin-top: 1.25rem;
-        padding: 0.55rem 1rem;
+    margin-top: 1.25rem;
+    padding: 0.55rem 1rem;
 
-        font-size: 0.95rem;
-        line-height: 1.3;
+    font-size: 0.95rem;
+    line-height: 1.3;
 
-        border-radius: 999px;
-    }
+    border-radius: 999px;
+  }
 
-    /* Rückmeldung nach dem Speichern */
+  /* Rückmeldung nach dem Speichern */
 
-    .age-slider__message {
-        margin-top: 0.75rem;
-        font-size: 0.9rem;
-        line-height: 1.45;
-    }
+  .age-slider__message {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Fazit und Abschlussdiagramm
     ======================================== */
 
-    /* Fazit zuerst, Altersfrage darunter */
+  /* Fazit zuerst, Altersfrage darunter */
 
-    .conclusion-layout {
-        padding-top: var(--space-lg);
-    }
+  .conclusion-layout {
+    padding-top: var(--space-lg);
+  }
 
-    .conclusion,
-    .conclusion-layout .age-question {
-        width: 100%;
-        max-width: none;
-    }
+  .conclusion,
+  .conclusion-layout .age-question {
+    width: 100%;
+    max-width: none;
+  }
 
-    .conclusion-layout .final-age-slider {
-        margin-top: var(--space-md);
-    }
+  .conclusion-layout .final-age-slider {
+    margin-top: var(--space-md);
+  }
 
-    .final-age-result {
-        width: 100%;
-        max-width: none;
-        margin-top: var(--space-md);
-    }
+  .final-age-result {
+    width: 100%;
+    max-width: none;
+    margin-top: var(--space-md);
+  }
 
-    .final-age-chart {
-        width: 100%;
-        height: clamp(220px, 45vh, 340px);
-    }
+  .final-age-chart {
+    width: 100%;
+    height: clamp(220px, 45vh, 340px);
+  }
 
-    .final-age-result__title {
-        font-size: 0.85rem;
-    }
+  .final-age-result__title {
+    font-size: 0.85rem;
+  }
 
-    .final-age-chart__note {
-        max-width: 100%;
-        font-size: 0.85rem;
-        line-height: 1.5;
-    }
+  .final-age-chart__note {
+    max-width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
 
-
-    /* ========================================
+  /* ========================================
        Datengrundlage und Impressum
     ======================================== */
 
-    .data-notes {
-        width: 100%;
-        max-width: none;
-    }
+  .data-notes {
+    width: 100%;
+    max-width: none;
+  }
 
-    .data-notes summary {
-        font-size: 1.1rem;
-    }
+  .data-notes summary {
+    font-size: 1.1rem;
+  }
 
-    .data-notes ul {
-        padding-left: 1.25rem;
-    }
+  .data-notes ul {
+    padding-left: 1.25rem;
+  }
 
-    .data-notes li {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
+  .data-notes li {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
 
-    .site-footer {
-        padding-top: var(--space-lg);
-        padding-bottom: var(--space-md);
-    }
+  .site-footer {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-md);
+  }
 
-    .site-footer .data-notes {
-        width: 100%;
-        max-width: none;
-    }
+  .site-footer .data-notes {
+    width: 100%;
+    max-width: none;
+  }
 
-    .site-footer .data-notes p {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
+  .site-footer .data-notes p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
 
-    .site-footer .data-notes > ul > li {
-        margin-bottom: var(--space-md);
-    }
-
+  .site-footer .data-notes > ul > li {
+    margin-bottom: var(--space-md);
+  }
 }
