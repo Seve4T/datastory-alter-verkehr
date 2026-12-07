@@ -119,11 +119,11 @@ Für die Datenverarbeitung werden die bereitgestellten Datendateien verwendet. E
 
 ### Desktop-Ansicht
 
-![Desktop-Ansicht 1](pictures/desktop1.png) | ![Desktop-Ansicht 2](pictures/desktop2.png)
+![Desktop-Ansicht 1](pictures/desktop1.png)  ![Desktop-Ansicht 2](pictures/desktop2.png)
 
 ### Mobile-Ansicht
 
-![Mobile-Ansicht 1](pictures/mobile1.png) | ![Mobile-Ansicht 2](pictures/mobile2.png)
+![Mobile-Ansicht 1](pictures/mobile1.png)  ![Mobile-Ansicht 2](pictures/mobile2.png)
 
 ## Marktstand
 
@@ -135,7 +135,7 @@ Der Datenvertrag übernimmt in dieser Analogie die Funktion eines Rezepts: Er de
 
 Dadurch konnten wir den technischen Datenfluss von der ursprünglichen Datenquelle bis zur fertigen Data-Story anschaulich vermitteln.
 
-| ![Marktstand 1](pictures/marktstand1.png) | ![Marktstand 2](pictures/marktstand2.png) |
+![Marktstand 1](pictures/marktstand1.png)  ![Marktstand 2](pictures/marktstand2.png) 
 
 ## Projektteam
 
